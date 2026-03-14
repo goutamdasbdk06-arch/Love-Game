@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Quest ❤️</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+h1{
+color:white;
+margin-top:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns: repeat(4,80px);
+gap:15px;
+justify-content:center;
+margin-top:40px;
+}
+
+.box{
+width:80px;
+height:80px;
+background:white;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.box:hover{
+transform:scale(1.1);
+}
+
+#message{
+margin-top:30px;
+font-size:22px;
+color:white;
+font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Find My Heart ❤️</h1>
+<p style="color:white;">One of these boxes hides my heart… can you find it?</p>
+
+<div class="grid" id="game"></div>
+
+<div id="message"></div>
+
+<script>
+
+let heartPosition=Math.floor(Math.random()*12)
+
+let messages=[
+"You found a hug 🤗",
+"Oops… try again 😜",
+"You unlocked a kiss 😘",
+"Still searching my heart 💕",
+"Almost there 😏"
+]
+
+let game=document.getElementById("game")
+
+for(let i=0;i<12;i++){
+
+let box=document.createElement("div")
+box.className="box"
+box.innerHTML="❓"
+
+box.onclick=function(){
+
+if(i===heartPosition){
+box.innerHTML="❤️"
+document.getElementById("message").innerHTML=
+"You found my heart… and it belongs to you forever ❤️"
+}else{
+box.innerHTML="😅"
+document.getElementById("message").innerHTML=
+messages[Math.floor(Math.random()*messages.length)]
+}
+
+}
+
+game.appendChild(box)
+
+}
+
+</script>
+
+</body>
+</html>
